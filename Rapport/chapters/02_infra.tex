@@ -1,0 +1,33 @@
+\section{Environnement Docker sur macOS (M4)}
+Pour garantir la portabilité et faciliter le déploiement sur l'architecture Apple Silicon (ARM64) de notre machine de développement, nous utilisons Docker.
+
+\subsection{Fichier docker-compose.yml}
+L'infrastructure se compose de deux conteneurs définis dans le fichier \texttt{docker-compose.yml} :
+\begin{itemize}
+    \item \textbf{db (PostgreSQL 16)} : Base de données, stockage persistant via le volume \texttt{odoo-db-data}.
+    \item \textbf{web (Odoo 17.0)} : Serveur applicatif exposé sur le port 8069.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/fig_02_docker.png}
+    \caption{Configuration du fichier docker-compose.yml}
+\end{figure}
+
+Un point clé est le montage du volume \texttt{./addons:/mnt/extra-addons}, qui permet de développer le code source localement sur le Mac et de le voir exécuté instantanément dans le conteneur.
+
+\section{Organisation des Fichiers}
+Le projet suit l'arborescence standard Odoo :
+\begin{itemize}
+    \item \texttt{addons/gestion\_jurys/} : Racine du module.
+    \item \texttt{models/} : Classes Python (Logique métier).
+    \item \texttt{views/} : Fichiers XML (Interface utilisateur).
+    \item \texttt{security/} : Fichiers CSV (Droits d'accès).
+    \item \texttt{config/odoo.conf} : Fichier de configuration serveur.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{img/fig_01_structure.png}
+    \caption{Structure des fichiers du projet}
+\end{figure}

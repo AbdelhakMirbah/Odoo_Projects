@@ -1,0 +1,137 @@
+\documentclass[12pt,a4paper]{report}
+
+% Packages essentiels
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{caption}
+
+% Configuration des marges standards
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+
+% Liens
+\hypersetup{colorlinks=true, linkcolor=black, filecolor=magenta, urlcolor=blue}
+
+% En-têtes EMSI
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{EMSI}}
+\rhead{Projet ERP Odoo - Gestion des Jurys}
+\lfoot{Abdelhak MIRBAH}
+\rfoot{\thepage}
+
+% Interligne standard
+\onehalfspacing
+
+% Configuration Code
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{backcolumns}{rgb}{0.95,0.95,0.92}
+\lstset{
+    backgroundcolor=\color{backcolumns},   
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,                 
+    captionpos=b,                    
+    numbers=left,                    
+    numberstyle=\tiny\color{codegray},
+    tabsize=2
+}
+
+\begin{document}
+
+% Page de garde
+\begin{titlepage}
+    \begin{center}
+        \includegraphics[width=4cm]{img/emsi_logo.png} \\ 
+        \vspace{1cm}
+        {\Large \textbf{École Marocaine des Sciences de l'Ingénieur}} \\
+        \vspace{0.2cm}
+        {\large Ingénierie Informatique et Réseaux - Option MIAGE} \\
+        \vspace{3cm}
+
+        {\Huge \textbf{RAPPORT DE PROJET ERP ODOO}} \\
+        \vspace{0.5cm}
+        \rule{\linewidth}{0.5mm} \\
+        \vspace{0.5cm}
+        {\LARGE \textbf{Conception et Réalisation d'un Module\\ de Gestion des Jurys}} \\
+        \rule{\linewidth}{0.5mm} \\
+        \vspace{3cm}
+
+        \begin{minipage}{0.45\textwidth}
+            \begin{flushleft} \large
+                \textbf{Réalisé par :}\\
+                Abdelhak MIRBAH
+            \end{flushleft}
+        \end{minipage}
+        \begin{minipage}{0.45\textwidth}
+            \begin{flushright} \large
+                \textbf{Encadré par :}\\
+                Pr. Mohammed AITDAOUD
+            \end{flushright}
+        \end{minipage}
+
+        \vfill
+        {\Large Année Universitaire : 2025 / 2026}
+    \end{center}
+\end{titlepage}
+
+% Préambule
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+\input{chapters/00_remerciements}
+
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+\input{chapters/00_resume}
+
+\tableofcontents
+\listoffigures
+\newpage
+
+% Introduction
+\chapter*{Introduction Générale}
+\addcontentsline{toc}{chapter}{Introduction Générale}
+\input{chapters/00_intro_gen}
+
+% Chapitres
+\chapter{Présentation Générale et Analyse}
+\input{chapters/01_cadre}
+
+\chapter{Infrastructure Technique et Outils}
+\input{chapters/02_infra}
+
+\chapter{Réalisation du Module "Gestion des Jurys"}
+\input{chapters/03_dev}
+
+\chapter{Interfaces et Guide Utilisateur}
+\input{chapters/04_ui}
+
+% Conclusion
+\chapter*{Conclusion Générale}
+\addcontentsline{toc}{chapter}{Conclusion Générale}
+\input{chapters/05_concl}
+
+% Bibliographie
+\begin{thebibliography}{9}
+\addcontentsline{toc}{chapter}{Bibliographie}
+
+\bibitem{odoo_doc} Documentation officielle Odoo 17, \textit{https://www.odoo.com/documentation/17.0/}
+\bibitem{docker} Documentation Docker, \textit{https://docs.docker.com/}
+\bibitem{python} Python Software Foundation, \textit{https://www.python.org/}
+\bibitem{emsi_cours} Pr. AITDAOUD, \textit{Support de cours ERP Odoo - EMSI 2025}
+\bibitem{lab1} Support de TP - Lab 1 : Installation et Configuration Odoo Docker
+\bibitem{lab2} Support de TP - Lab 2 : Création de Modules Odoo
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,16 @@
+
+# Odoo specific
+*.py[cod]
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# Docker
+docker-compose.override.yml
+
+# IDEs
+.vscode/
+.idea/
+
+# Environment variables
+.env

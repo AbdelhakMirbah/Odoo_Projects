@@ -1,0 +1,32 @@
+\section{Contexte et Problématique}
+La gestion des soutenances (Stages, PFA, PFE) au sein de l'établissement nécessite une coordination rigoureuse entre l'administration, les départements et les étudiants. Actuellement, ce processus souffre de plusieurs limites :
+\begin{itemize}
+    \item Données dispersées (Excel, Emails) rendant le suivi difficile.
+    \item Risques de conflits de salles ou de chevauchement de plannings.
+    \item Absence d'historique centralisé des décisions de jurys.
+\end{itemize}
+
+\section{Solution Proposée : Module Odoo}
+Pour répondre à ces défis, nous proposons la mise en place d'un module personnalisé "Gestion des Jurys" intégré à l'ERP Odoo 17. Cette solution vise à :
+\begin{itemize}
+    \item Centraliser toute l'information sur une plateforme web unique.
+    \item Offrir une interface ergonomique pour la saisie des notes et décisions.
+    \item Sécuriser les données grâce à une base de données relationnelle robuste (PostgreSQL).
+\end{itemize}
+
+\section{Objectifs du Projet}
+\subsection{Objectifs Pédagogiques}
+\begin{itemize}
+    \item Maîtriser l'architecture MVC d'Odoo 17.
+    \item Comprendre le mécanisme des modules (Addons).
+    \item Appréhender le déploiement conteneurisé avec Docker.
+\end{itemize}
+
+\subsection{Objectifs Fonctionnels}
+Le module devra permettre de :
+\begin{enumerate}
+    \item Planifier les dates et lieux de soutenance.
+    \item Assigner les présidents et membres du jury.
+    \item Enregistrer les décisions (Validé, Ajourné, Refusé) et notes.
+    \item Historiser les actions via le Chatter.
+\end{enumerate}

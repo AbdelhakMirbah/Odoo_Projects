@@ -1,0 +1,35 @@
+Ce chapitre détaille le développement technique du module "Gestion des Jurys".
+
+\section{Modèle de Données (Model)}
+Le fichier \texttt{models/jury.py} définit la classe \texttt{GestionJury}. Elle représente la table en base de données stockant les informations des soutenances.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/fig_03_model.png}
+    \caption{Code Python de la classe GestionJury}
+\end{figure}
+
+Points clés du code :
+\begin{itemize}
+    \item \texttt{\_name = 'gestion.jury'} : Nom technique du modèle.
+    \item \texttt{\_inherit = ['mail.thread'...]} : Ajout des fonctionnalités de messagerie (Chatter).
+    \item \texttt{decision} : Champ de type \texttt{Selection} avec l'option \texttt{tracking=True} pour l'historique automatique.
+\end{itemize}
+
+\section{Interface Utilisateur (View)}
+L'interface est définie en XML dans \texttt{views/jury\_views.xml}. Nous avons créé trois types de vues :
+
+\begin{itemize}
+    \item \textbf{Vue Liste (Tree) :} Affiche les soutenances sous forme de tableau. Les lignes sont colorées (Vert/Orange/Rouge) selon la décision prise.
+    \item \textbf{Vue Formulaire (Form) :} Permet la saisie détaillée. Elle intègre un "Header" pour visualiser l'état (barre de statut) et un "Footer" pour le Chatter.
+    \item \textbf{Vue Kanban :} Affiche les jurys sous forme de cartes, regroupées par colonne de décision (Validé, Ajourné, etc.).
+\end{itemize}
+
+\section{Sécurité (Access Rights)}
+Pour que le module soit utilisable, nous avons défini les droits d'accès dans \texttt{security/ir.model.access.csv}, donnant les droits de lecture, écriture, création et suppression (CRUD) aux utilisateurs.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/fig_04_security.png}
+    \caption{Fichier des droits d'accès CSV}
+\end{figure}
